@@ -1,1 +1,1 @@
-print("Hello CI/CD")
+print("Hello Cassandra DBA")
