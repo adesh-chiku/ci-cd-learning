@@ -1,4 +1,4 @@
-name: First CI Pipeline
+name: Docker CI Pipeline
 
 on:
   push:
@@ -6,17 +6,15 @@ on:
       - master
 
 jobs:
-  run-python:
+  docker-job:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: "3.10"
+      - name: Build Docker Image
+        run: docker build -t hello-adesh:v1 .
 
-      - name: Run Script
-        run: python hello.py.py
+      - name: Run Docker Container
+        run: docker run hello-adesh:v1
