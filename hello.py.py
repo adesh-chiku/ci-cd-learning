@@ -1,1 +1,1 @@
-print("yaar kuch kha le naa ab")
+print("bhai ab nind aa ri hai bhut jyada")
