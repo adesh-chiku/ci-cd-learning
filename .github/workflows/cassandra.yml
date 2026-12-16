@@ -1,0 +1,20 @@
+name: Cassandra Deploy
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+
+    runs-on: self-hosted
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - name: Execute Schema
+        shell: cmd
+        run: |
+          docker exec -i cass-lab cqlsh < schema.cql
