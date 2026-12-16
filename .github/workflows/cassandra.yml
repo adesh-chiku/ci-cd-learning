@@ -6,32 +6,15 @@ on:
       - master
 
 jobs:
-  deploy-schema:
+  deploy:
 
-    runs-on: ubuntu-latest
-
-    services:
-      cassandra:
-        image: cassandra:latest
-        ports:
-          - 9042:9042
+    runs-on: self-hosted
 
     steps:
 
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Wait for Cassandra
-        run: sleep 90
-
-      - name: Install cqlsh
+      - name: Execute Schema
+        shell: cmd
         run: |
-          pip install cqlsh
-
-      - name: Run Schema
-        run: |
-          cqlsh localhost 9042 -f schema.cql
-
-      - name: Verify
-        run: |
-          cqlsh localhost 9042 -e "DESCRIBE KEYSPACES"
+          docker exec -i cass-lab cqlsh < schema.cql
