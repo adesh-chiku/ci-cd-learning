@@ -1,0 +1,37 @@
+name: Cassandra Deploy
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy-schema:
+
+    runs-on: ubuntu-latest
+
+    services:
+      cassandra:
+        image: cassandra:latest
+        ports:
+          - 9042:9042
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Wait for Cassandra
+        run: sleep 90
+
+      - name: Install cqlsh
+        run: |
+          pip install cqlsh
+
+      - name: Run Schema
+        run: |
+          cqlsh localhost 9042 -f schema.cql
+
+      - name: Verify
+        run: |
+          cqlsh localhost 9042 -e "DESCRIBE KEYSPACES"
