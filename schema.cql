@@ -1,2 +1,2 @@
 ALTER TABLE devops_lab.employee
-ADD department TEXT;
+ADD hyhyhy TEXT;
