@@ -1,2 +1,2 @@
 ALTER TABLE devops_lab.employee
-ADD hyhyhy TEXT;
+ADD IF NOT EXISTS hyhyhy TEXT;
