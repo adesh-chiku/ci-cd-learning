@@ -1,4 +1,4 @@
-name: Cassandra Deploy
+name: Cassandra Insert Lab
 
 on:
   push:
@@ -6,15 +6,19 @@ on:
       - master
 
 jobs:
-  deploy:
-
-    runs-on: self-hosted
+  insert-data:
+    runs-on: [self-hosted, Windows, X64]
 
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - uses: actions/checkout@v4
-
-      - name: Execute Schema
+      - name: Insert Employee Data
         shell: cmd
         run: |
-          docker exec -i cass-lab cqlsh < schema.cql
+          docker exec -i cass-lab cqlsh < cassandra\insert_employee.cql
+
+      - name: Verify Insert
+        shell: cmd
+        run: |
+          docker exec cass-lab cqlsh -e "SELECT * FROM devops_lab.employee;"
