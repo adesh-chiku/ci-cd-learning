@@ -1,0 +1,11 @@
+groups:
+  - name: monitoring-test
+    rules:
+      - alert: TestAlert
+        expr: vector(1)
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "This is a test alert"
+          description: "Prometheus monitoring lab test"
