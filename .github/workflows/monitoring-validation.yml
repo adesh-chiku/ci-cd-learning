@@ -1,0 +1,38 @@
+name: Monitoring Configuration Validation
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "monitoring-project/**"
+      - ".github/workflows/monitoring-validation.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-monitoring:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Prometheus Configuration
+        run: |
+          docker run --rm \
+            -v "$PWD/monitoring-project:/work:ro" \
+            -v "$PWD/monitoring-project/prometheus.yml:/etc/prometheus/prometheus.yml:ro" \
+            -v "$PWD/monitoring-project/alerts.yml:/etc/prometheus/alerts.yml:ro" \
+            --entrypoint promtool prom/prometheus \
+            check config /etc/prometheus/prometheus.yml
+
+      - name: Validate Alertmanager Configuration
+        run: |
+          docker run --rm \
+            -v "$PWD/monitoring-project/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro" \
+            --entrypoint amtool prom/alertmanager \
+            check-config /etc/alertmanager/alertmanager.yml
