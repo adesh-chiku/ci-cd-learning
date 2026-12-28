@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - master
+    paths:
+      - "cassandra/**"
+      - "schema.cql"
+      - ".github/workflows/cassandra.yml"
 
 jobs:
   insert-data:
