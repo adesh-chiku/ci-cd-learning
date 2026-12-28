@@ -2,7 +2,7 @@ groups:
   - name: monitoring-test
     rules:
       - alert: TestAlert
-        expr: vector(1)
+        expr: vector(
         for: 30s
         labels:
           severity: warning
